@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness GYM </title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #ffd700;
+            --dark-color: #1a1a1a;
+            --white-color: #ffffff;
+            --gradient: linear-gradient(135deg, #ff6b35 0%, #ff8e53 100%);
+            --gradient-hover: linear-gradient(135deg, #ff8e53 0%, #ff6b35 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--dark-color);
+            color: var(--white-color);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(26, 26, 26, 0.95) !important;
+            backdrop-filter: blur(12px);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color) !important;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white-color) !important;
+            font-weight: 600;
+            margin: 0 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -6px;
+            left: 50%;
+            background: var(--gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/2.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient);
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+            transform: translateY(20px);
+            animation: floatHero 3s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--primary-color);
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            animation: slideInUp 1.2s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            color: var(--white-color);
+            animation: slideInUp 1.2s ease-out 0.3s both;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+            padding: 1.3rem 3.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            color: var(--white-color);
+            animation: slideInUp 1.2s ease-out 0.6s both;
+            z-index: 2;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-hover);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(255, 107, 53, 0.6);
+        }
+
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+        }
+
+        /* Particle Effect */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 107, 53, 0.4);
+            border-radius: 50%;
+            animation: floatParticle 8s linear infinite;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 7rem 0;
+            background: var(--dark-color);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title h2 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: var(--gradient);
+            border-radius: 3px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--dark-color);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+        }
+
+        .about-text h3 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            font-size: 1.3rem;
+            color: var(--white-color);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: unset;
+            border-radius: 30px;
+        }
+
+        .about-image:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+        .about-image:hover::before {
+            opacity: 0.4;
+        }
+
+        /* Indian Fitness Section */
+        .indian-fitness {
+            background: var(--dark-color);
+        }
+
+        .indian-fitness-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 3.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .indian-fitness-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .indian-fitness-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            transition: transform 0.5s ease;
+        }
+
+        .indian-fitness-card:hover .indian-fitness-image {
+            transform: scale(1.1);
+        }
+
+        .indian-fitness-card h4 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .indian-fitness-card p {
+            color: var(--white-color);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--dark-color);
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 3.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-image {
+            transform: scale(1.1);
+        }
+
+        .service-card h4 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            color: var(--white-color);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--dark-color);
+            color: var(--white-color);
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .stat-card h4 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .stat-card p {
+            font-size: 1.3rem;
+            color: var(--white-color);
+        }
+
+        .stat-card .score-circle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background: transparent;
+            border: 5px solid var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: scorePulse 2s ease-in-out infinite;
+        }
+
+        /* Trainers Section */
+        .trainers {
+            background: var(--dark-color);
+        }
+
+        .trainer-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .trainer-image {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trainer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .trainer-card:hover .trainer-image img {
+            transform: scale(1.1);
+        }
+
+        .trainer-info {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .trainer-info h5 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .trainer-info p {
+            color: var(--white-color);
+            font-weight: 600;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--dark-color);
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 3.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .price-card.featured {
+            transform: scale(1.05);
+            background: var(--gradient);
+            border-color: var(--secondary-color);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .price-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .price-card.featured:hover {
+            transform: scale(1.05) translateY(-15px);
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin: 2rem 0;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .price-features {
+            list-style: none;
+            padding: 0;
+            margin: 3rem 0;
+        }
+
+        .price-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 1.2rem;
+            color: var(--white-color);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--dark-color);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .contact-form:hover {
+            transform: translateY(-10px);
+        }
+
+        .form-control {
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0;
+            padding: 1.3rem 0;
+            font-size: 1.3rem;
+            background: transparent;
+            color: var(--white-color);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-bottom-color: var(--primary-color);
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: var(--white-color);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .social-links {
+            margin: 3rem 0;
+        }
+
+        .social-links a {
+            color: var(--white-color);
+            font-size: 2rem;
+            margin: 0 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-5px) scale(1.2);
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatHero {
+            0%, 100% { transform: translateY(20px); }
+            50% { transform: translateY(0); }
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(0) translateX(0); opacity: 0.4; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 107, 53, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(255, 107, 53, 0.7); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes scorePulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.2; }
+            50% { transform: translateX(-50%) scale(1.2); opacity: 0.4; }
+        }
+
+        @keyframes rippleEffect {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.4rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .navbar-brand {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 5rem 0;
+            }
+
+            .about-image img,
+            .indian-fitness-image,
+            .service-image {
+                height: 150px;
+            }
+
+            .trainer-image {
+                height: 300px;
+            }
+
+            .stat-card h4 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        .loading-spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(255, 107, 53, 0.3);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* General Footer Styles */
+.footer {
+  background-color: #0d0d0d;
+  color: #fff;
+  padding: 60px 20px 30px;
+  font-family: 'Arial', sans-serif;
+}
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-col {
+  flex: 1 1 200px;
+}
+.footer-col h2,
+.footer-col h3 {
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+.footer-col p,
+.footer-col a {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.footer-col a {
+  text-decoration: none;
+}
+.footer-col a:hover {
+  color: red;
+}
+.logo {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+.phone {
+  color: red;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 15px 0;
+}
+.newsletter-form {
+  display: flex;
+  margin-top: 10px;
+}
+.newsletter-form input {
+  padding: 10px;
+  border: none;
+  flex: 1;
+  background-color: #1a1a1a;
+  color: white;
+}
+.newsletter-form button {
+  background-color: red;
+  border: none;
+  color: white;
+  padding: 0 15px;
+  cursor: pointer;
+}
+.hours {
+  margin-top: 15px;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-col ul li {
+  margin: 8px 0;
+}
+.footer-bottom {
+  border-top: 1px solid #222;
+  margin-top: 40px;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  color: #999;
+  font-size: 13px;
+}
+.envato-btn {
+  background-color: #2e2e2e;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-right: 15px;
+  display: inline-block;
+  color: #fff;
+}
+.envato-btn span {
+  color: #a4ff00;
+}
+.footer-bottom span {
+  color: red;
+}
+.footer-bottom .right a {
+  color: #ccc;
+  margin-left: 10px;
+  font-size: 16px;
+}
+.scroll-up a {
+  background-color: red;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Fitness GYM </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                 
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats">Stats</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#trainers">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1>Embrace Fitness, </h1>
+            <p>Experience holistic wellness with yoga, HIIT, and community-driven workouts</p>
+            <a href="#indian-fitness" class="btn btn-primary btn-lg">Join Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about py-5">
+  <div class="container">
+    <div class="section-title mb-4" data-aos="fade-up">
+      <h2>About Fitness GYM</h2>
+    </div>
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+        <div class="about-text">
+          <h3>Your Journey to Holistic Fitness</h3>
+          <p>At Fitness GYM, we fuse India's ancient fitness traditions with cutting-edge technology. From yoga to strength training, our inclusive programs cater to all, including seniors and women.</p>
+          <p>Track your progress with wearables, join vibrant group classes, and experience a community-driven fitness revolution.</p>
+          <a href="#services" class="btn btn-primary mt-3">Explore Services</a>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="about-image text-center">
+          <img src="/3.jpg" alt="Fitness GYM Facility" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Indian Fitness Section -->
+    <section id="indian-fitness" class="indian-fitness">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Indian Fitness Culture</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="indian-fitness-card">
+                        <img src="/4.jpg" class="indian-fitness-image" alt="Yoga & Meditation">
+                        <h4>Yoga & Meditation</h4>
+                        <p>Embrace India's ancient yoga practices for flexibility, mental clarity, and holistic wellness.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="indian-fitness-card">
+                        <img src="/5.jpg" class="indian-fitness-image" alt="Traditional Practices">
+                        <h4>Traditional Practices</h4>
+                        <p>Experience kushti, Kalaripayattu, and Indian club training to connect with India's heritage.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="indian-fitness-card">
+                        <img src="/6.jpg" class="indian-fitness-image" alt="Tech Integration">
+                        <h4>Tech Integration</h4>
+                        <p>Sync wearables with our app to track heart rate, sleep, and workouts for personalized results.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Services</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="service-card">
+                        <img src="/7.jpg" class="service-image" alt="Group Classes">
+                        <h4>Group Classes</h4>
+                        <p>Join our vibrant Zumba, spinning, and HIIT classes to stay motivated with community support.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="service-card">
+                        <img src="/8.jpg" class="service-image" alt="Personal Training">
+                        <h4>Personal Training</h4>
+                        <p>Tailored sessions for all, including seniors and women, with certified trainers.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="service-card">
+                        <img src="/9.jpg" class="service-image" alt="Nutrition Guidance">
+                        <h4>Nutrition Guidance</h4>
+                        <p>Indian-inspired meal plans and expert advice for optimal health and fitness.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="service-card">
+                        <img src="/10.jpg" class="service-image" alt="Recovery Zone">
+                        <h4>Recovery Zone</h4>
+                        <p>Relax with Ayurvedic massages, sauna, and steam room for holistic recovery.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="service-card">
+                        <img src="/11.jpg" class="service-image" alt="Wearable Tech Support">
+                        <h4>Wearable Tech Support</h4>
+                        <p>Sync fitness trackers for real-time data on heart rate, sleep, and calories.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="service-card">
+                        <img src="/12.jpg" class="service-image" alt="Women's Fitness">
+                        <h4>Women's Fitness</h4>
+                        <p>Exclusive women-only classes and timings for a comfortable workout experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Achievements</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-card">
+                        <div class="score-circle"></div>
+                        <h4 class="stat-number">5000+</h4>
+                        <p>Members Empowered</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="score-circle"></div>
+                        <h4 class="stat-number">100+</h4>
+                        <p>Certified Trainers</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="score-circle"></div>
+                        <h4 class="stat-number">50+</h4>
+                        <p>Weekly Classes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="trainers">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Meet Our Trainers</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="trainer-card">
+                        <div class="trainer-image">
+                            <img src="/13.jpg" alt="Priya Sharma">
+                        </div>
+                        <div class="trainer-info">
+                            <h5>Priya Sharma</h5>
+                            <p>Yoga & Ayurveda Specialist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="trainer-card">
+                        <div class="trainer-image">
+                            <img src="/14.jpg" alt="Rahul Verma">
+                        </div>
+                        <div class="trainer-info">
+                            <h5>Rahul Verma</h5>
+                            <p>Strength & HIIT Coach</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="trainer-card">
+                        <div class="trainer-image">
+                            <img src="/3.jpg" alt="Anita Patel">
+                        </div>
+                        <div class="trainer-info">
+                            <h5>Anita Patel</h5>
+                            <p>Women's Fitness Expert</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Membership Plans</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="price-card">
+                        <h4>Basic</h4>
+                        <div class="price">₹999<span style="font-size: 1rem;">/month</span></div>
+                         <ul class="price-features">
+                            <li>All Basic Features</li>
+                            <li>Group Classes</li>
+                            <li>Personal Training (month)</li>
+                            <li>Nutrition Consultation</li>
+                            <li>Recovery Zone Access</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="price-card featured">
+                        <h4>Premium</h4>
+                        <div class="price">₹3999<span style="font-size: 1rem;">2/month</span></div>
+                         <ul class="price-features">
+                            <li>All Basic Features</li>
+                            <li>Group Classes</li>
+                            <li>Personal Training (month)</li>
+                            <li>Nutrition Consultation</li>
+                            <li>Recovery Zone Access</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="price-card">
+                        <h4>Elite</h4>
+                        <div class="price">₹6999<span style="font-size: 1rem;">3/month</span></div>
+                         <ul class="price-features">
+                            <li>All Basic Features</li>
+                            <li>Group Classes</li>
+                            <li>Personal Training (month)</li>
+                            <li>Nutrition Consultation</li>
+                            <li>Recovery Zone Access</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form" data-aos="fade-up">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <footer class="footer">
+  <div class="footer-container">
+    <!-- Column 1: Logo and Contact -->
+    <div class="footer-col">
+      <h2 class="logo"><i class="fas fa-dumbbell"></i> Fitness GYM </h2>
+      <p><strong>Have you any questions?</strong><br>
+      Please contact us by <a href="tel:6464536633">calling</a> or <a href="#">visiting our office</a>.</p>
+      <p class="phone"><i class="fas fa-phone-alt"></i> 646.453.6633</p>
+      <p><i class="fas fa-map-marker-alt"></i> 30 Commercial Road<br>Fratton, Australia</p>
+    </div>
+
+    <!-- Column 2: Newsletter -->
+    <div class="footer-col">
+      <h3>Newsletter</h3>
+      <p>Subscribe our newsletter to get our latest update & news</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your mail address">
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+      <div class="hours">
+        <p><strong>Open Hours:</strong></p>
+        <p>Mon - Sat: 8 am - 5 pm,<br>Sunday: CLOSED</p>
+      </div>
+    </div>
+
+    <!-- Column 3: Get in Touch -->
+    <div class="footer-col">
+      <h3>Get in Touch</h3>
+      <p><i class="fas fa-map-marker-alt"></i> 30 Commercial Road Fratton, Midfort City, Australia</p>
+      <p><i class="fas fa-phone-alt"></i> 1-678-994-6548 (Support)</p>
+      <p><i class="fas fa-envelope"></i> support@Fitness GYM .com</p>
+    </div>
+
+    <!-- Column 4: Quick Link -->
+    <div class="footer-col">
+      <h3>Quick Link</h3>
+      <ul>
+        <li><a href="#">Classes</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact 2</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="left">
+     
+      <p>2021 © All rights reserved by <span>CaseThemes</span>.</p>
+    </div>
+    <div class="right">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-dribbble"></i></a>
+      <a href="#"><i class="fab fa-behance"></i></a>
+    </div>
+    <div class="scroll-up">
+      <a href="#"><i class="fas fa-arrow-up"></i></a>
+    </div>
+  </div>
+</footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Initialize AOS with enhanced settings
+        AOS.init({
+            duration: 1200,
+            easing: 'ease-in-out-back',
+            once: false,
+            mirror: true
+        });
+
+        // Loading animation
+        window.addEventListener('load', () => {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            setTimeout(() => {
+                loadingOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 800);
+            }, 1500);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(26, 26, 26, 0.98)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+            } else {
+                navbar.style.background = 'rgba(26, 26, 26, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Active navigation link highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Ripple effect on button click
+        document.querySelectorAll('.btn-primary, .social-links a').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+                ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Form submission with animation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                button.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    button.style.background = '';
+                    this.reset();
+                }, 2000);
+            }, 2000);
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPositionY = `${scrolled * 0.5}px`;
+            }
+        });
+
+        // Particle effect for hero section
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = `${Math.random() * 6 + 3}px`;
+                particle.style.height = particle.style.width;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 8}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        window.addEventListener('load', createParticles);
+
+        // Card tilt effect with continuous pulse
+        document.querySelectorAll('.service-card, .trainer-card, .price-card, .indian-fitness-card').forEach(card => {
+            card.style.animation = 'pulse 3s ease-in-out infinite';
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const rotateX = y / 20;
+                const rotateY = -x / 20;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+                card.style.animation = 'glow 1.5s ease-in-out infinite';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (card.classList.contains('featured')) {
+                    card.style.transform = 'perspective(1000px) scale(1.05)';
+                } else {
+                    card.style.transform = 'perspective(1000px) scale(1)';
+                }
+                card.style.animation = 'pulse 3s ease-in-out infinite';
+            });
+        });
+
+        // Stats counter animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                element.textContent = Math.floor(current) + '+';
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                }
+            }, 30);
+        }
+
+        // Trigger stats animation on scroll
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            const statsSection = document.querySelector('#stats');
+            const sectionTop = statsSection.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            
+            if (sectionTop < windowHeight - 100 && !statsSection.dataset.animated) {
+                stats.forEach(stat => {
+                    const target = parseInt(stat.textContent);
+                    animateCounter(stat, target);
+                });
+                statsSection.dataset.animated = 'true';
+            }
+        }
+
+        window.addEventListener('scroll', animateStats);
+
+        // Typing effect with flair
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            element.style.opacity = '1';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    element.style.animation = 'pulse 2s ease-in-out infinite';
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typing effect
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const heroTitle = document.querySelector('.hero h1');
+                const heroSubtitle = document.querySelector('.hero p');
+                
+                if (heroTitle && heroSubtitle) {
+                    typeWriter(heroTitle, 'Embrace Fitness, ', 100);
+                    setTimeout(() => {
+                        typeWriter(heroSubtitle, 'Experience holistic wellness with yoga, HIIT, and community-driven workouts', 30);
+                    }, 2200);
+                }
+            }, 1500);
+        });
+
+        // Mobile menu close on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarToggler = document.querySelector('.navbar-toggler');
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarToggler.click();
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.fade-in-up');
+            
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('visible');
+                } else {
+                    reveals[i].classList.remove('visible');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        // Add elements to fade-in-up class
+        document.addEventListener('DOMContentLoaded', () => {
+            const elementsToAnimate = document.querySelectorAll('.service-card, .trainer-card, .price-card, .indian-fitness-card, .stat-card, .about-text, .contact-form');
+            elementsToAnimate.forEach(el => el.classList.add('fade-in-up'));
+        });
+
+        // Easter egg - Konami code with enhanced effect
+        let konamiCode = [];
+        const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.keyCode);
+            
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                document.body.style.animation = 'rainbow 2s infinite';
+                document.querySelectorAll('.btn-primary').forEach(btn => {
+                    btn.style.animation = 'pulse 1s infinite';
+                });
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                    document.querySelectorAll('.btn-primary').forEach(btn => {
+                        btn.style.animation = '';
+                    });
+                }, 6000);
+            }
+        });
+
+        // Rainbow animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rainbow {
+                0% { filter: hue-rotate(0deg); }
+                100% { filter: hue-rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Throttle scroll events
+        function throttle(func, limit) {
+            let inThrottle;
+            return function() {
+                const args = arguments;
+                const context = this;
+                if (!inThrottle) {
+                    func.apply(context, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            }
+        }
+
+        window.addEventListener('scroll', throttle(() => {
+            animateStats();
+        }, 16));
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+<!-- https://demo.casethemes.net/Fitness GYM /?storefront=envato-elements# -->
